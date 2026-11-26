@@ -1,5 +1,5 @@
 /*
- * JUNKTENDO — bring-up 02: LSM6DSOX over I2C, data on the GMT130 (ST7789)
+ * JUNKVISION — bring-up 02: LSM6DSOX over I2C, data on the GMT130 (ST7789)
  * Target: ESP32-DevKitC v4 (WROOM-32U)
  *
  * Wiring:
@@ -15,11 +15,11 @@
  *     DC  -> GPIO2
  *     BLK -> 3V3   (later: GPIO + PWM for the brightness control)
  *     If your GMT130 has a CS pin: wire it to GPIO5 and set TFT_CS to 5
- *     in the TFT_eSPI User_Setup (see the Junktendo TFT setup canvas).
+ *     in the TFT_eSPI User_Setup (see the Junkvision TFT setup canvas).
  *
  * Needs TFT_eSPI (Bodmer) with the User_Setup from the sibling canvas.
  *
- * Expected: JUNKTENDO header, live acc/gyr values at 10 Hz, and a tilt
+ * Expected: JUNKVISION header, live acc/gyr values at 10 Hz, and a tilt
  * dot that slides around as you lean the board — d-pad proof of life.
  */
 
@@ -90,7 +90,7 @@ void drawHeader() {
   tft.setTextColor(TFT_SILVER, TFT_BLACK);
   tft.setTextSize(2);
   tft.setCursor(12, 12);
-  tft.print("JUNKTENDO");
+  tft.print("JUNKVISION");
   tft.setTextColor(TFT_DARKGREY, TFT_BLACK);
   tft.setTextSize(1);
   tft.setCursor(14, 32);
@@ -108,7 +108,7 @@ void drawHeader() {
 void setup() {
   Serial.begin(115200);
   delay(2000);
-  Serial.println("\nJUNKTENDO bring-up 02: IMU -> GMT130\n");
+  Serial.println("\nJUNKVISION bring-up 02: IMU -> GMT130\n");
 
   // Screen first, so errors are visible even if the IMU is dead
   tft.init();  // no size args in TFT_eSPI — 240x240 comes from User_Setup
